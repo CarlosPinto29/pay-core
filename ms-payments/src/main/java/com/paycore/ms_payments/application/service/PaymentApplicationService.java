@@ -20,6 +20,8 @@ import com.paycore.ms_payments.domain.ports.out.WebpayCreateRequest;
 import com.paycore.ms_payments.domain.ports.out.WebpayCreatedTransaction;
 import com.paycore.ms_payments.domain.ports.out.WebpayGatewayPort;
 import com.paycore.ms_payments.domain.ports.out.WebpayTransactionResult;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
 
 import java.time.Clock;
 import java.time.Duration;
@@ -28,6 +30,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
+@Service
 public class PaymentApplicationService implements
         CreatePaymentUseCase,
         CommitPaymentUseCase,
@@ -39,10 +42,10 @@ public class PaymentApplicationService implements
     private final Clock clock;
     private final Duration pendingTtl;
 
-    public PaymentApplicationService(PaymentRepositoryPort paymentRepository,
+    public PaymentApplicationService(                                     PaymentRepositoryPort paymentRepository,
                                      WebpayGatewayPort webpayGateway,
                                      Clock clock,
-                                     Duration pendingTtl) {
+                                     @Value("${payment.pending-ttl:PT15M}") Duration pendingTtl) {
         this.paymentRepository = Objects.requireNonNull(paymentRepository, "paymentRepository es obligatorio");
         this.webpayGateway = Objects.requireNonNull(webpayGateway, "webpayGateway es obligatorio");
         this.clock = Objects.requireNonNull(clock, "clock es obligatorio");

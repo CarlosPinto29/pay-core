@@ -35,3 +35,8 @@ transbank:
     base-url: ${TBK_BASE_URL:https://webpay3gint.transbank.cl}
     connect-timeout-ms: ${TBK_CONNECT_TIMEOUT_MS:5000}
     read-timeout-ms: ${TBK_READ_TIMEOUT_MS:10000}
+
+payment:
+  pending-ttl: ${PAYMENT_PENDING_TTL:PT15M}
+  reconciliation:
+    interval-ms: ${PAYMENT_RECONCILIATION_INTERVAL_MS:60000}
