@@ -1,0 +1,37 @@
+server:
+  port: ${MS_PAYMENTS_PORT:8081}
+
+spring:
+  application:
+    name: ms-payments
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:paycore_db}
+    username: ${POSTGRES_USER:paycore_user}
+    password: ${POSTGRES_PASSWORD:changeme}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      pool-name: MsPaymentsHikariPool
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+  jackson:
+    default-property-inclusion: non_null
+
+transbank:
+  webpay:
+    environment: ${TBK_ENVIRONMENT:INTEGRATION}
+    commerce-code: ${TBK_COMMERCE_CODE:597055555532}
+    api-key-secret: ${TBK_API_KEY_SECRET:579B532A7440BB0C9079DED94D31EA1615BACEB56610332264630D42D0A36B1C}
+    base-url: ${TBK_BASE_URL:https://webpay3gint.transbank.cl}
+    connect-timeout-ms: ${TBK_CONNECT_TIMEOUT_MS:5000}
+    read-timeout-ms: ${TBK_READ_TIMEOUT_MS:10000}
