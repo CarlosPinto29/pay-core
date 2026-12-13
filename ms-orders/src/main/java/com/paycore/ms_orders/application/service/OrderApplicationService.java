@@ -11,6 +11,7 @@ import com.paycore.ms_orders.domain.ports.in.ConfirmOrderPaymentUseCase;
 import com.paycore.ms_orders.domain.ports.in.CreateOrderCommand;
 import com.paycore.ms_orders.domain.ports.in.CreateOrderUseCase;
 import com.paycore.ms_orders.domain.ports.in.GetOrderUseCase;
+import com.paycore.ms_orders.domain.ports.in.HandlePaymentReturnUseCase;
 import com.paycore.ms_orders.domain.ports.out.OrderRepositoryPort;
 import com.paycore.ms_orders.domain.ports.out.PaymentOrderRequest;
 import com.paycore.ms_orders.domain.ports.out.PaymentServicePort;
@@ -29,7 +30,8 @@ import java.util.Set;
 import java.util.UUID;
 
 @Service
-public class OrderApplicationService implements CreateOrderUseCase, GetOrderUseCase, ConfirmOrderPaymentUseCase {
+public class OrderApplicationService implements CreateOrderUseCase, GetOrderUseCase, ConfirmOrderPaymentUseCase,
+        HandlePaymentReturnUseCase {
 
     private static final String AUTHORIZED = "AUTHORIZED";
     private static final Set<String> FAILURE_STATUSES = Set.of("FAILED", "REVERSED", "TIMEOUT");
@@ -110,6 +112,16 @@ public class OrderApplicationService implements CreateOrderUseCase, GetOrderUseC
             order.markFailed(now);
         }
         return orderRepository.save(order);
+    }
+
+    @Override
+    public Order handleReturn(String tokenWs) {
+        if (tokenWs == null || tokenWs.isBlank()) {
+            throw new InvalidOrderException("El token_ws es obligatorio");
+        }
+        Order order = orderRepository.findByTokenWs(tokenWs)
+                .orElseThrow(() -> new OrderNotFoundException("No existe una orden asociada al token recibido"));
+        return confirmPayment(order.getOrderId(), tokenWs);
     }
 
     private Order refreshStatus(Order order) {

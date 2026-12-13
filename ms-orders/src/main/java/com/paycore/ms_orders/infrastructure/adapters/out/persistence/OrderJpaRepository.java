@@ -7,4 +7,6 @@ import java.util.Optional;
 public interface OrderJpaRepository extends JpaRepository<OrderJpaEntity, Long> {
 
     Optional<OrderJpaEntity> findByOrderId(String orderId);
+
+    Optional<OrderJpaEntity> findByTokenWs(String tokenWs);
 }

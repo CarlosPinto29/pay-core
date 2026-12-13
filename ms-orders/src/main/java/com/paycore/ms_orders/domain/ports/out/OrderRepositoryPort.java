@@ -9,4 +9,6 @@ public interface OrderRepositoryPort {
     Order save(Order order);
 
     Optional<Order> findByOrderId(String orderId);
+
+    Optional<Order> findByTokenWs(String tokenWs);
 }
