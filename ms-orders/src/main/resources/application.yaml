@@ -1,0 +1,34 @@
+server:
+  port: ${MS_ORDERS_PORT:8080}
+
+spring:
+  application:
+    name: ms-orders
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:paycore_db}
+    username: ${POSTGRES_USER:paycore_user}
+    password: ${POSTGRES_PASSWORD:changeme}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      pool-name: MsOrdersHikariPool
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+  jackson:
+    default-property-inclusion: non_null
+
+clients:
+  ms-payments:
+    base-url: ${MS_PAYMENTS_URL:http://localhost:8081}
+  checkout:
+    return-url: ${CHECKOUT_RETURN_URL:http://localhost:5173/payment/return}
