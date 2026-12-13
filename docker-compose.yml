@@ -59,12 +59,27 @@ services:
       MS_ORDERS_PORT: 8080
       MS_PAYMENTS_URL: http://ms-payments:8081
       CHECKOUT_RETURN_URL: ${CHECKOUT_RETURN_URL}
+      CHECKOUT_RESULT_URL: ${CHECKOUT_RESULT_URL}
     ports:
       - "${MS_ORDERS_PORT}:8080"
     depends_on:
       postgres:
         condition: service_healthy
       ms-payments:
+        condition: service_started
+    networks:
+      - paycore-network
+
+  frontend-checkout:
+    build:
+      context: ./frontend-checkout
+      dockerfile: Dockerfile
+    image: paycore/frontend-checkout:latest
+    container_name: paycore-frontend-checkout
+    ports:
+      - "${FRONTEND_PORT}:80"
+    depends_on:
+      ms-orders:
         condition: service_started
     networks:
       - paycore-network

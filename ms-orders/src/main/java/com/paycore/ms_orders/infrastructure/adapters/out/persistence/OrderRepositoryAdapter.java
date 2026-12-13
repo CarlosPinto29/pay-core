@@ -26,4 +26,9 @@ public class OrderRepositoryAdapter implements OrderRepositoryPort {
     public Optional<Order> findByOrderId(String orderId) {
         return orderJpaRepository.findByOrderId(orderId).map(OrderPersistenceMapper::toDomain);
     }
+
+    @Override
+    public Optional<Order> findByTokenWs(String tokenWs) {
+        return orderJpaRepository.findByTokenWs(tokenWs).map(OrderPersistenceMapper::toDomain);
+    }
 }
