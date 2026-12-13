@@ -8,8 +8,8 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.util.MultiValueMap;
-import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -30,7 +30,7 @@ public class PaymentReturnController {
         this.resultUrl = resultUrl;
     }
 
-    @PostMapping("/return")
+    @RequestMapping(value = "/return", method = {RequestMethod.GET, RequestMethod.POST})
     public ResponseEntity<Void> handleReturn(@RequestParam MultiValueMap<String, String> params) {
         String tokenWs = params.getFirst("token_ws");
         if (tokenWs == null || tokenWs.isBlank()) {
